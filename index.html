@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Anshika — My SWEETIE</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#fcfaf7',
+            charcoal: '#2c2529',
+            rosegold: '#c27c88',
+            champagne: '#cfa276',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       PEARL & OPAL DREAM — Design Tokens & Custom Cinema Styles
+       ========================================================================= */
+    :root {
+      --bg-pearl: #fcfaf7;
+      --ink-charcoal: #2c2529;
+      --ink-muted: #685b62;
+      --rose-gold: #c27c88;
+      --rose-gold-deep: #a55f6c;
+      --champagne: #cfa276;
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.82);
+      --glass-rose-border: rgba(194, 124, 136, 0.24);
+      --shadow-opal: 0 24px 60px -20px rgba(130, 96, 108, 0.16), 0 4px 16px rgba(194, 124, 136, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-pearl);
+      color: var(--ink-charcoal);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body.curtain-locked {
+      overflow: hidden;
+    }
+
+    /* Interactive Aurora Ribbon Canvas */
+    #aurora-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 80;
+      pointer-events: none;
+    }
+
+    /* Frosted Glassmorphism Panel */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-opal), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border-radius: 1.75rem;
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-rose-border);
+      box-shadow: 0 10px 30px -12px rgba(130, 96, 108, 0.18);
+    }
+
+    /* Cinema Curtain Opener */
+    #curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #curtain-overlay.is-open {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(255, 240, 244, 0.96), rgba(248, 241, 236, 0.98) 55%, rgba(239, 230, 226, 0.99)),
+        repeating-linear-gradient(90deg, rgba(194, 124, 136, 0.03) 0px, rgba(255, 255, 255, 0.08) 26px, rgba(207, 162, 118, 0.03) 52px);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      transition: transform 1.45s cubic-bezier(0.77, 0, 0.175, 1);
+      box-shadow: inset 0 0 80px rgba(207, 162, 118, 0.12);
+    }
+
+    .curtain-left {
+      left: 0;
+      border-right: 1px solid rgba(194, 124, 136, 0.25);
+    }
+
+    .curtain-right {
+      right: 0;
+      border-left: 1px solid rgba(194, 124, 136, 0.25);
+    }
+
+    #curtain-overlay.is-opening .curtain-left {
+      transform: translateX(-102%);
+    }
+
+    #curtain-overlay.is-opening .curtain-right {
+      transform: translateX(102%);
+    }
+
+    /* Warm Golden-Rose Light Leak Sweep */
+    #light-leak {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(115deg,
+        transparent 10%,
+        rgba(255, 214, 224, 0.55) 35%,
+        rgba(255, 236, 204, 0.72) 50%,
+        rgba(218, 228, 255, 0.45) 68%,
+        transparent 90%);
+      transform: translateX(-100%) skewX(-12deg);
+    }
+
+    #light-leak.sweep {
+      animation: lightLeakSweep 1.6s ease-out forwards;
+    }
+
+    @keyframes lightLeakSweep {
+      0% { opacity: 0; transform: translateX(-100%) skewX(-12deg); }
+      35% { opacity: 0.9; }
+      100% { opacity: 0; transform: translateX(115%) skewX(-12deg); }
+    }
+
+    /* Cinema Scroll Reveal */
+    .cinema-reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cinema-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3D Card Tilt Utility */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+
+    /* Stacked Polaroid Deck */
+    .polaroid-stage {
+      position: relative;
+      height: 410px;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      perspective: 1200px;
+    }
+
+    .polaroid-card {
+      position: absolute;
+      inset: 0;
+      background: #fffefd;
+      border-radius: 1rem;
+      padding: 14px 14px 20px;
+      box-shadow: 0 22px 48px -18px rgba(84, 58, 67, 0.22), 0 2px 10px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(207, 162, 118, 0.22);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .polaroid-card.flipping-out {
+      transform: translateX(130%) rotate(16deg) scale(0.92) !important;
+      opacity: 0 !important;
+    }
+
+    /* Responsive Masonry Grid */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid { column-count: 2; }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid { column-count: 3; }
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Wax-Seal Glass Envelope */
+    .envelope-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      min-height: 310px;
+      margin: 0 auto;
+      perspective: 1400px;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(249, 238, 240, 0.72));
+      backdrop-filter: blur(20px);
+      border-radius: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 28px 65px -20px rgba(130, 96, 108, 0.24);
+      overflow: hidden;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56%;
+      background: linear-gradient(180deg, rgba(255, 250, 248, 0.95), rgba(243, 228, 232, 0.92));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      z-index: 4;
+      border-bottom: 1px solid rgba(194, 124, 136, 0.18);
+    }
+
+    .envelope-wrap.is-open .envelope-flap {
+      transform: rotateX(175deg);
+      opacity: 0.22;
+      z-index: 1;
+    }
+
+    .wax-seal-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      width: 72px;
+      height: 72px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 30%, #e6b8bf, #c27c88 55%, #9a5663 100%);
+      box-shadow: 0 12px 26px rgba(154, 86, 99, 0.42), inset 0 2px 5px rgba(255, 255, 255, 0.5), inset 0 -4px 8px rgba(90, 42, 52, 0.35);
+      border: 2px solid rgba(255, 240, 242, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.35s ease, opacity 0.45s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .envelope-wrap.is-open .wax-seal-btn {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.4);
+    }
+
+    .letter-sheet {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-20px);
+      transition: max-height 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease 0.25s, transform 0.85s ease 0.2s;
+    }
+
+    .envelope-wrap.is-open .letter-sheet {
+      max-height: 1800px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ivory-paper {
+      background:
+        radial-gradient(circle at 90% 10%, rgba(207, 162, 118, 0.08), transparent 40%),
+        linear-gradient(180deg, #fffdf9 0%, #fcf7f2 100%);
+      border: 1px solid rgba(207, 162, 118, 0.28);
+      box-shadow: 0 26px 60px -22px rgba(90, 62, 70, 0.22);
+    }
+
+    /* Constellation Star Node */
+    .star-node {
+      cursor: pointer;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    .star-node:hover {
+      transform: scale(1.25);
+    }
+    .star-pulse {
+      animation: starPulse 2.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes starPulse {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+
+    /* Equalizer Bars */
+    .eq-bar {
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #c27c88, #cfa276);
+      animation: eqBounce 1s ease-in-out infinite;
+      animation-play-state: paused;
+    }
+    .eq-playing .eq-bar {
+      animation-play-state: running;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+    @keyframes eqBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 18px; }
+    }
+
+    /* Cinema End-Credits Roll */
+    .credits-viewport {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to bottom, transparent, black 22%, black 78%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, black 22%, black 78%, transparent);
+    }
+    .credits-track {
+      animation: creditsRoll 22s linear infinite;
+    }
+    .credits-viewport:hover .credits-track {
+      animation-play-state: paused;
+    }
+    @keyframes creditsRoll {
+      0% { transform: translateY(220px); }
+      100% { transform: translateY(-100%); }
+    }
+
+    /* Soft Pulsing Heart */
+    .heart-pulse {
+      animation: heartBeat 2.2s ease-in-out infinite;
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
+    }
+
+    /* Dodge Button */
+    #no-btn {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .credits-track, .heart-pulse, .star-pulse, .eq-bar {
+        animation: none !important;
+      }
+      .cinema-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="curtain-locked selection:bg-rosegold/20 selection:text-charcoal">
+
+  <!-- Background Interactive Aurora Ribbon Canvas -->
+  <canvas id="aurora-canvas" aria-hidden="true"></canvas>
+
+  <!-- Confetti Overlay Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Warm Light Leak Sweep -->
+  <div id="light-leak" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       1. OPENING SCREEN — Cinema Curtain & Light Leak
+       ========================================================================= -->
+  <div id="curtain-overlay" role="dialog" aria-modal="true" aria-label="Welcome screen for Anshika">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+
+    <div id="curtain-content" class="relative z-10 text-center px-6 max-w-xl transition-opacity duration-500">
+      <p class="uppercase tracking-[0.35em] text-xs font-medium text-rosegold mb-4">
+        A Private Celestial Screening
+      </p>
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-medium text-charcoal leading-[1.08] mb-5">
+        For Anshika
+        <span class="block italic text-rosegold text-3xl sm:text-4xl mt-2">my dearest SWEETIE</span>
+      </h1>
+      <p class="text-sm sm:text-base text-[#685b62] max-w-md mx-auto mb-9 leading-relaxed">
+        Turn up your volume gently, tap below to part the curtains, and let our song carry you into a little universe made just for you.
+      </p>
+      <button id="begin-btn" class="group relative inline-flex items-center gap-3 px-9 py-4 rounded-full bg-gradient-to-r from-[#c27c88] to-[#cfa276] text-white font-medium tracking-wide shadow-[0_18px_40px_-12px_rgba(194,124,136,0.55)] hover:shadow-[0_24px_50px_-10px_rgba(194,124,136,0.68)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
+        <span>Begin for SWEETIE</span>
+        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Minimal Floating Navigation -->
+  <header class="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-3xl">
+    <nav class="glass-pill rounded-full px-5 py-2.5 flex items-center justify-between text-xs sm:text-sm">
+      <a href="#hero" class="font-serif italic text-lg font-semibold text-charcoal tracking-wide">
+        SWEETIE
+      </a>
+      <div class="hidden sm:flex items-center gap-6 text-[#685b62]">
+        <a href="#memories" class="hover:text-rosegold transition-colors">Memories</a>
+        <a href="#timeline" class="hover:text-rosegold transition-colors">Story</a>
+        <a href="#letter" class="hover:text-rosegold transition-colors">Letter</a>
+        <a href="#surprise" class="hover:text-rosegold transition-colors">Surprise</a>
+      </div>
+      <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rosegold/10 hover:bg-rosegold/20 text-rosegold font-medium transition-colors">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+        </svg>
+        <span>Add Photos</span>
+        <input type="file" accept="image/*" multiple class="hidden photo-upload-input" />
+      </label>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10">
+
+    <!-- =======================================================================
+         HERO SECTION
+         ======================================================================= -->
+    <section id="hero" class="min-h-screen flex flex-col items-center justify-center px-6 pt-24 pb-16 text-center">
+      <div class="max-w-3xl mx-auto cinema-reveal is-visible">
+        <div class="inline-flex items-center gap-2 glass-pill px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.28em] text-rosegold mb-7">
+          <span class="w-1.5 h-1.5 rounded-full bg-rosegold animate-pulse"></span>
+          Pearl &amp; Opal Keepsake
+        </div>
+        <h2 class="font-serif text-5xl sm:text-7xl md:text-8xl font-medium tracking-tight text-charcoal leading-[1.03]">
+          For Anshika
+          <span class="block italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#c27c88] via-[#cfa276] to-[#b07c9e] mt-2">
+            My SWEETIE
+          </span>
+        </h2>
+        <p class="mt-7 text-base sm:text-lg text-[#685b62] max-w-xl mx-auto leading-relaxed font-light">
+          From Class 11th friends to late-night calls and cold hands tucked under my shirt — a quiet little keepsake made just for the girl with the most charming smile.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <a href="#memories" class="px-8 py-3.5 rounded-full bg-charcoal text-ivory text-sm font-medium tracking-wide hover:bg-rosegold transition-colors duration-300 shadow-lg">
+            Explore Our Memories
+          </a>
+          <a href="#letter" class="glass-pill px-8 py-3.5 rounded-full text-sm font-medium text-charcoal hover:border-rosegold/50 transition-colors">
+            Open Secret Letter
+          </a>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Cue -->
+      <div class="mt-16 flex flex-col items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-[#8c7d85]">
+        <span>Scroll gently</span>
+        <div class="w-px h-10 bg-gradient-to-b from-rosegold/60 to-transparent"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         2. PHOTO GALLERY — Stacked Polaroid Deck + Staggered Masonry Keepsake
+         ======================================================================= -->
+    <section id="memories" class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 cinema-reveal">
+        <p class="uppercase tracking-[0.3em] text-xs text-rosegold font-medium mb-3">Our Keepsake Archive</p>
+        <h3 class="font-serif text-4xl sm:text-5xl text-charcoal font-medium">Moments with SWEETIE</h3>
+        <p class="mt-4 text-sm sm:text-base text-[#685b62] leading-relaxed">
+          Every frame here is saved for that effortless smile, your taekwondo spirit, and our favourite moments together. Tap below anytime to bring your photos live into both galleries.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <label class="cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#c27c88] to-[#cfa276] text-white text-sm font-medium shadow-md hover:-translate-y-0.5 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            <span>Add Your 10–20 Photos</span>
+            <input type="file" accept="image/*" multiple class="hidden photo-upload-input" />
+          </label>
+          <span id="photo-count-badge" class="glass-pill px-4 py-2.5 rounded-full text-xs text-[#685b62] font-medium">
+            12 Keepsake Frames Loaded
+          </span>
+        </div>
+      </div>
+
+      <!-- SECTION A: Stacked Polaroid Deck -->
+      <div class="glass-panel p-6 sm:p-10 md:p-12 mb-20 cinema-reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 text-center lg:text-left">
+            <span class="text-xs uppercase tracking-[0.26em] text-champagne font-semibold">Part I · Interactive Stack</span>
+            <h4 class="font-serif text-3xl sm:text-4xl text-charcoal mt-2 mb-4">Stacked Polaroid Deck</h4>
+            <p class="text-sm sm:text-base text-[#685b62] leading-relaxed mb-7">
+              Tap the top Polaroid or press the button below to gently flip through each memory one by one.
+            </p>
+            <div class="flex items-center justify-center lg:justify-start gap-3">
+              <button id="next-polaroid-btn" class="px-7 py-3 rounded-full bg-charcoal text-ivory text-sm font-medium hover:bg-rosegold transition-colors shadow-md">
+                Next Memory &rarr;
+              </button>
+              <span id="polaroid-index" class="text-xs font-medium tracking-widest text-[#7f7077] px-3">
+                01 / 12
+              </span>
+            </div>
+          </div>
+          <div class="lg:col-span-7 flex justify-center">
+            <div id="polaroid-stage" class="polaroid-stage" aria-live="polite">
+              <!-- Polaroid cards injected dynamically by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION B: Staggered Masonry Keepsake -->
+      <div class="cinema-reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+          <div>
+            <span class="text-xs uppercase tracking-[0.26em] text-rosegold font-semibold">Part II · Editorial Grid</span>
+            <h4 class="font-serif text-3xl sm:text-4xl text-charcoal mt-1">Staggered Masonry Keepsake</h4>
+          </div>
+          <p class="text-xs sm:text-sm text-[#685b62]">Hover to tilt · Click any frame to open fullscreen</p>
+        </div>
+
+        <div id="masonry-grid" class="masonry-grid">
+          <!-- Masonry frames injected dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. SCROLL-SYNCED POETIC TIMELINE
+         ======================================================================= -->
+    <section id="timeline" class="py-24 px-5 sm:px-8 max-w-4xl mx-auto">
+      <div class="text-center mb-16 cinema-reveal">
+        <p class="uppercase tracking-[0.3em] text-xs text-rosegold font-medium mb-3">Scroll-Synced Story</p>
+        <h3 class="font-serif text-4xl sm:text-5xl text-charcoal font-medium">Our Poetic Timeline</h3>
+        <p class="mt-3 text-sm text-[#685b62]">From Class 11th friendship to the day everything became "us."</p>
+      </div>
+
+      <div class="relative">
+        <!-- Vertical Celestial Line -->
+        <div class="absolute left-5 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-rosegold/45 to-transparent md:-translate-x-1/2" aria-hidden="true"></div>
+
+        <!-- Milestone Items -->
+        <div class="space-y-12 sm:space-y-16">
+          <!-- Chapter I -->
+          <div class="relative flex flex-col md:flex-row items-start md:items-center cinema-reveal">
+            <div class="absolute left-5 md:left-1/2 w-3.5 h-3.5 rounded-full bg-rosegold ring-4 ring-ivory shadow-[0_0_16px_rgba(194,124,136,0.75)] -translate-x-1/2 top-6 md:top-1/2 md:-translate-y-1/2"></div>
+            <div class="pl-12 md:pl-0 md:w-1/2 md:pr-10 md:text-right">
+              <div class="glass-panel tilt-card p-6 sm:p-7">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-champagne font-semibold">Chapter I · Class 11th</span>
+                <h4 class="font-serif text-2xl sm:text-3xl text-charcoal mt-1">Friends First</h4>
+                <p class="text-sm text-[#685b62] mt-2.5 leading-relaxed italic">
+                  "We met back in Class 11th with no idea what the future was quietly planning. I was just glad to be friends with a fierce taekwondo player whose smile could brighten the whole room."
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chapter II -->
+          <div class="relative flex flex-col md:flex-row-reverse items-start md:items-center cinema-reveal">
+            <div class="absolute left-5 md:left-1/2 w-3.5 h-3.5 rounded-full bg-champagne ring-4 ring-ivory shadow-[0_0_16px_rgba(207,162,118,0.75)] -translate-x-1/2 top-6 md:top-1/2 md:-translate-y-1/2"></div>
+            <div class="pl-12 md:pl-0 md:w-1/2 md:pl-10">
+              <div class="glass-panel tilt-card p-6 sm:p-7">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-rosegold font-semibold">Chapter II · Along the Way</span>
+                <h4 class="font-serif text-2xl sm:text-3xl text-charcoal mt-1">Blissfully Oblivious</h4>
+                <p class="text-sm text-[#685b62] mt-2.5 leading-relaxed italic">
+                  "You quietly started falling for me — and I had absolutely no clue. While your heart was already ahead of the story, I stayed your lively, goofy friend, happily laughing beside you without guessing a thing."
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chapter III -->
+          <div class="relative flex flex-col md:flex-row items-start md:items-center cinema-reveal">
+            <div class="absolute left-5 md:left-1/2 w-3.5 h-3.5 rounded-full bg-rosegold ring-4 ring-ivory shadow-[0_0_16px_rgba(194,124,136,0.75)] -translate-x-1/2 top-6 md:top-1/2 md:-translate-y-1/2"></div>
+            <div class="pl-12 md:pl-0 md:w-1/2 md:pr-10 md:text-right">
+              <div class="glass-panel tilt-card p-6 sm:p-7">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-champagne font-semibold">Chapter III · 21 Dec 2026</span>
+                <h4 class="font-serif text-2xl sm:text-3xl text-charcoal mt-1">The Confession</h4>
+                <p class="text-sm text-[#685b62] mt-2.5 leading-relaxed italic">
+                  "The day you were brave enough to say what you had been holding in your heart. Hearing you confess stopped time for a moment — and suddenly every laugh, every glance, and every little sign made the sweetest sense."
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chapter IV -->
+          <div class="relative flex flex-col md:flex-row-reverse items-start md:items-center cinema-reveal">
+            <div class="absolute left-5 md:left-1/2 w-3.5 h-3.5 rounded-full bg-champagne ring-4 ring-ivory shadow-[0_0_16px_rgba(207,162,118,0.75)] -translate-x-1/2 top-6 md:top-1/2 md:-translate-y-1/2"></div>
+            <div class="pl-12 md:pl-0 md:w-1/2 md:pl-10">
+              <div class="glass-panel tilt-card p-6 sm:p-7">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-rosegold font-semibold">Chapter IV · 22 Dec 2026</span>
+                <h4 class="font-serif text-2xl sm:text-3xl text-charcoal mt-1">Overthinking Into Yes</h4>
+                <p class="text-sm text-[#685b62] mt-2.5 leading-relaxed italic">
+                  "I spent a whole day thinking way too much, turning every feeling over in my head — until the answer felt completely obvious. I said yes, and our calls started stretching effortlessly into my favourite part of the day."
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chapter V -->
+          <div class="relative flex flex-col md:flex-row items-start md:items-center cinema-reveal">
+            <div class="absolute left-5 md:left-1/2 w-3.5 h-3.5 rounded-full bg-rosegold ring-4 ring-ivory shadow-[0_0_16px_rgba(194,124,136,0.75)] -translate-x-1/2 top-6 md:top-1/2 md:-translate-y-1/2"></div>
+            <div class="pl-12 md:pl-0 md:w-1/2 md:pr-10 md:text-right">
+              <div class="glass-panel tilt-card p-6 sm:p-7">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-champagne font-semibold">Chapter V · Our Little Ritual</span>
+                <h4 class="font-serif text-2xl sm:text-3xl text-charcoal mt-1">Cold Hands, Warm Back</h4>
+                <p class="text-sm text-[#685b62] mt-2.5 leading-relaxed italic">
+                  "Now my favourite winter forecast is whenever your hands get freezing — because I already know they are heading straight inside my shirt onto my back. I will never complain, especially when it comes with that charming smile."
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. SECRET LETTER — Wax-Seal Glass Envelope
+         ======================================================================= -->
+    <section id="letter" class="py-24 px-5 sm:px-8 max-w-3xl mx-auto">
+      <div class="text-center mb-12 cinema-reveal">
+        <p class="uppercase tracking-[0.3em] text-xs text-rosegold font-medium mb-3">Sealed for Your Eyes</p>
+        <h3 class="font-serif text-4xl sm:text-5xl text-charcoal font-medium">A Secret Letter</h3>
+        <p class="mt-3 text-sm text-[#685b62]">Tap the rose-gold wax seal to break it open and unfold your note.</p>
+      </div>
+
+      <div id="envelope-wrap" class="envelope-wrap cinema-reveal">
+        <div class="envelope-body flex flex-col items-center justify-end pb-10 px-6 text-center">
+          <div class="envelope-flap"></div>
+
+          <button id="wax-seal-btn" class="wax-seal-btn" aria-label="Break wax seal and open secret letter">
+            <span class="font-serif text-2xl italic font-semibold text-white/95 drop-shadow">S</span>
+          </button>
+
+          <p class="text-xs uppercase tracking-[0.3em] text-rosegold/80 font-medium z-2">
+            For Anshika (SWEETIE)
+          </p>
+        </div>
+
+        <!-- Unfolding Textured Ivory Letter -->
+        <div class="letter-sheet mt-6">
+          <article class="ivory-paper rounded-3xl p-8 sm:p-12 text-charcoal relative">
+            <p class="font-serif italic text-2xl sm:text-3xl text-rosegold mb-6">
+              My Dearest Anshika (SWEETIE),
+            </p>
+            <div class="space-y-4 text-sm sm:text-base leading-[1.9] text-[#473c42] font-light">
+              <p>
+                Looking back at Class 11th makes me smile every single time. Who knew that the lively friend hanging out beside a fierce taekwondo player would quietly become the person she fell for — while I stayed completely oblivious the whole time? You held those feelings close, stayed wonderfully yourself, and then on 21 December 2026 you finally said them out loud. I might have taken a whole day of overthinking too much before saying yes, but choosing you is easily the sweetest decision I have ever made.
+              </p>
+              <p>
+                Ever since that yes and all those calls we started sharing, my days have felt lighter and so much warmer. You are effortlessly beautiful, and there is something about your smile and your cute teeth when you laugh properly that instantly steals all my focus. No matter how tired I am or how loud the day gets, hearing your voice on a call makes everything feel calm again.
+              </p>
+              <p>
+                And yes, consider this my official lifetime promise: whenever your hands turn cold, my shirt and my back are always open for warming duty. You are tough enough for taekwondo, sweet enough to melt my heart, and cheeky enough to make me jump with freezing fingers — and somehow I adore every single side of you. Thank you for confessing, for being patient with my overthinking, and for being mine, SWEETIE.
+              </p>
+            </div>
+            <div class="mt-8 pt-6 border-t border-champagne/25 flex items-end justify-between gap-4">
+              <div>
+                <p class="text-xs uppercase tracking-[0.25em] text-[#8c7d85]">Always &amp; endlessly yours,</p>
+                <img src="data:image/png;base64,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" alt="Handwritten signature" draggable="false" class="sig-img h-14 sm:h-16 w-auto mt-1.5 -ml-1 mix-blend-multiply opacity-90 select-none" />
+              </div>
+              <button id="close-letter-btn" class="glass-pill px-4 py-2 rounded-full text-xs text-rosegold hover:bg-rosegold/10 transition-colors">
+                Refold &amp; Reseal
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. SURPRISE REVEAL — Constellation Reveal + Playful Forever Prompt
+         ======================================================================= -->
+    <section id="surprise" class="py-24 px-5 sm:px-8 max-w-5xl mx-auto space-y-16">
+      <!-- Constellation Reveal -->
+      <div class="glass-panel p-6 sm:p-10 text-center cinema-reveal">
+        <p class="uppercase tracking-[0.3em] text-xs text-rosegold font-medium mb-2">Interactive Starfield</p>
+        <h3 class="font-serif text-3xl sm:text-5xl text-charcoal font-medium">Connect the Stars</h3>
+        <p class="mt-2 text-sm text-[#685b62] max-w-lg mx-auto">
+          Tap each glowing star to trace a constellation in the sky and reveal a hidden message for SWEETIE.
+        </p>
+
+        <div class="mt-7 relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#231d26] via-[#2e2431] to-[#3a2a36] border border-rosegold/30 shadow-inner">
+          <svg id="constellation-svg" viewBox="0 0 600 320" class="w-full h-auto block select-none" role="img" aria-label="Interactive heart constellation">
+            <!-- Subtle ambient stars -->
+            <g fill="rgba(255,248,244,0.35)">
+              <circle cx="52" cy="48" r="1.4"/><circle cx="118" cy="240" r="1.6"/>
+              <circle cx="170" cy="60" r="1.1"/><circle cx="485" cy="52" r="1.5"/>
+              <circle cx="540" cy="180" r="1.2"/><circle cx="420" cy="272" r="1.5"/>
+              <circle cx="88" cy="145" r="1.2"/><circle cx="512" cy="268" r="1.3"/>
+              <circle cx="290" cy="36" r="1.2"/><circle cx="220" cy="285" r="1.1"/>
+            </g>
+
+            <!-- Constellation lines drawn dynamically -->
+            <g id="constellation-lines" stroke="#e8b8c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+
+            <!-- Interactive Heart Star Nodes injected by JS -->
+            <g id="constellation-nodes"></g>
+          </svg>
+
+          <!-- Unlocked Message Banner -->
+          <div id="constellation-message" class="absolute inset-x-0 bottom-5 px-4 opacity-0 translate-y-3 transition-all duration-700 pointer-events-none">
+            <span class="inline-block px-5 py-2.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white font-serif italic text-lg sm:text-xl tracking-wide shadow-lg">
+              "Every star leads back to you, SWEETIE"
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center justify-center gap-4 text-xs text-[#7f7077]">
+          <span id="star-progress">0 / 7 stars connected</span>
+          <button id="reset-stars-btn" class="text-rosegold hover:underline">Reset Stars</button>
+        </div>
+      </div>
+
+      <!-- Playful "Will You Be Mine Forever?" Prompt -->
+      <div class="glass-panel p-8 sm:p-12 text-center max-w-2xl mx-auto cinema-reveal relative overflow-hidden">
+        <p class="uppercase tracking-[0.3em] text-xs text-champagne font-semibold mb-2">One Little Question</p>
+        <h3 class="font-serif text-4xl sm:text-5xl text-charcoal font-medium leading-tight">
+          Will you be mine forever, <span class="italic text-rosegold">SWEETIE?</span>
+        </h3>
+        <p class="mt-4 text-sm text-[#685b62]">
+          Choose wisely (though one of these buttons is a little shy).
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-4 min-h-[64px] relative">
+          <button id="yes-btn" class="px-9 py-3.5 rounded-full bg-gradient-to-r from-[#c27c88] to-[#cfa276] text-white font-medium shadow-[0_14px_32px_-10px_rgba(194,124,136,0.65)] hover:scale-105 active:scale-95 transition-transform">
+            Yes, Always
+          </button>
+          <button id="no-btn" class="px-7 py-3.5 rounded-full bg-white/75 border border-rosegold/30 text-[#685b62] font-medium">
+            No
+          </button>
+        </div>
+
+        <p id="yes-response" class="mt-6 font-serif italic text-2xl text-rosegold opacity-0 transition-opacity duration-500">
+          From 21 Dec &amp; my 'yes' a day later — forever starts right here, SWEETIE.
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. ENDING SCREEN — Cinema End-Credits Roll & Minimal Keepsake Horizon
+         ======================================================================= -->
+    <footer class="pt-20 pb-28 px-6 text-center relative overflow-hidden">
+      <div class="max-w-2xl mx-auto">
+        <!-- Cinema End-Credits Roll -->
+        <div class="credits-viewport mb-12 cinema-reveal">
+          <div class="credits-track space-y-6 text-[#685b62]">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.35em] text-champagne">Starring</p>
+              <p class="font-serif text-2xl sm:text-3xl text-charcoal mt-1">Anshika (SWEETIE)</p>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.35em] text-champagne">Plot Twist</p>
+              <p class="font-serif text-2xl sm:text-3xl text-charcoal mt-1">21 Dec Confession · 22 Dec Yes</p>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.35em] text-champagne">Official Role</p>
+              <p class="font-serif text-2xl sm:text-3xl text-charcoal mt-1">Full-Time Hand Warmer</p>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.35em] text-champagne">Soundtrack</p>
+              <p class="font-serif text-2xl sm:text-3xl text-charcoal mt-1">Vaaroon Forever</p>
+            </div>
+            <div class="flex flex-col items-center">
+              <p class="text-[11px] uppercase tracking-[0.35em] text-champagne">Directed with Love</p>
+              <img src="data:image/png;base64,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" alt="Handwritten signature" draggable="false" class="h-12 w-auto mt-2 mix-blend-multiply opacity-85 select-none" />
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.35em] text-champagne">Edition</p>
+              <p class="font-serif italic text-xl text-rosegold mt-1">Pearl &amp; Opal Dream</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimal Keepsake Horizon -->
+        <div class="cinema-reveal">
+          <div class="w-12 h-12 mx-auto mb-5 rounded-full bg-rosegold/12 flex items-center justify-center heart-pulse">
+            <svg class="w-6 h-6 text-rosegold" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-6xl font-medium tracking-wide text-charcoal">
+            I LOVE YOU, <span class="italic text-rosegold">SWEETIE</span>
+          </h2>
+          <p class="mt-3 text-sm text-[#7f7077] tracking-widest uppercase">Always &amp; Forever</p>
+
+          <button id="replay-btn" class="mt-10 glass-pill px-8 py-3.5 rounded-full text-sm font-medium text-charcoal hover:border-rosegold/60 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2">
+            <svg class="w-4 h-4 text-rosegold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            <span>Replay Experience</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================================
+       FLOATING BACKGROUND AUDIO MINI-PLAYER
+       ========================================================================= -->
+  <div id="audio-player" class="fixed bottom-4 right-4 z-50 glass-pill rounded-2xl px-4 py-3 flex items-center gap-3 max-w-[300px]">
+    <audio id="bgMusic" loop preload="auto">
+      <source src="vaaroon.mp3#t=17" type="audio/mpeg" />
+    </audio>
+
+    <button id="play-pause-btn" class="w-10 h-10 rounded-full bg-gradient-to-br from-[#c27c88] to-[#cfa276] text-white flex items-center justify-center shrink-0 shadow-md hover:scale-105 transition-transform" aria-label="Play or pause background music">
+      <svg id="icon-play" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <svg id="icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center justify-between gap-2">
+        <p class="text-xs font-semibold text-charcoal truncate">Vaaroon Forever</p>
+        <div id="eq-bars" class="flex items-end gap-[2px] h-4 shrink-0" aria-hidden="true">
+          <span class="eq-bar h-2"></span>
+          <span class="eq-bar h-3"></span>
+          <span class="eq-bar h-1.5"></span>
+          <span class="eq-bar h-2.5"></span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 mt-0.5">
+        <span id="audio-status" class="text-[10px] text-[#7f7077] truncate">Ready · 00:17</span>
+        <span class="text-[#c8b8be]">·</span>
+        <label class="text-[10px] font-medium text-rosegold hover:underline cursor-pointer shrink-0">
+          Load MP3
+          <input id="mp3-upload-input" type="file" accept="audio/*" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FULLSCREEN LIGHTBOX VIEWER
+       ========================================================================= -->
+  <div id="lightbox" class="fixed inset-0 z-[90] bg-[#1e181c]/85 backdrop-blur-md hidden items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Fullscreen memory viewer">
+    <button id="lb-close" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors" aria-label="Close lightbox">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+
+    <button id="lb-prev" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors" aria-label="Previous photo">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+
+    <div class="max-w-3xl w-full text-center">
+      <img id="lb-img" src="" alt="" class="max-h-[72vh] mx-auto rounded-2xl shadow-2xl border border-white/20 object-contain" />
+      <p id="lb-title" class="font-serif italic text-2xl text-white mt-5"></p>
+      <p id="lb-caption" class="text-xs uppercase tracking-[0.25em] text-white/70 mt-1"></p>
+    </div>
+
+    <button id="lb-next" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors" aria-label="Next photo">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       JAVASCRIPT — Aurora Shader, Curtains, Galleries, Envelope, Stars, Audio
+       ========================================================================= -->
+  <script>
+    /* -------------------------------------------------------------------------
+       1. DEFAULT KEEPSAKE CARDS (12 Poetic Placeholder Frames)
+       ------------------------------------------------------------------------- */
+    const defaultPalettes = [
+      ['#f7e4e8', '#8f5f68'], ['#efe8f5', '#6e5c7e'], ['#f9efe2', '#8f6f4c'],
+      ['#e5eef7', '#5a6f87'], ['#f8e6ec', '#945b6d'], ['#f3ece4', '#7a6858']
+    ];
+
+    const defaultMemoryCaptions = [
+      { title: 'That Charming Smile', date: 'Frame 01 · My Favourite' },
+      { title: 'Class 11th Friends', date: 'Frame 02 · Beginning' },
+      { title: 'Taekwondo Queen', date: 'Frame 03 · Fierce & Sweet' },
+      { title: 'Oblivious Best Friend', date: 'Frame 04 · Funny Times' },
+      { title: '21 Dec 2026', date: 'Frame 05 · You Confessed' },
+      { title: '22 Dec 2026', date: 'Frame 06 · I Said Yes' },
+      { title: 'Our Endless Calls', date: 'Frame 07 · Late Nights' },
+      { title: 'Cold Hands, Warm Back', date: 'Frame 08 · Inside Joke' },
+      { title: 'Cute Teeth & Laugh', date: 'Frame 09 · Pure Charm' },
+      { title: 'Effortlessly Beautiful', date: 'Frame 10 · Always' },
+      { title: 'Under the Same Sky', date: 'Frame 11 · Stars' },
+      { title: 'Still Choosing You', date: 'Frame 12 · Endless' }
+    ];
+
+    function escapeXml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function makePlaceholderSVG(index, label) {
+      const [bg, fg] = defaultPalettes[index % defaultPalettes.length];
+      const safeLabel = escapeXml(label);
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="${index % 3 === 0 ? 1000 : index % 2 === 0 ? 700 : 880}" viewBox="0 0 800 900">
+          <defs>
+            <linearGradient id="g${index}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg}" />
+              <stop offset="100%" stop-color="#fcfaf7" />
+            </linearGradient>
+          </defs>
+          <rect width="800" height="900" fill="url(#g${index})"/>
+          <circle cx="400" cy="390" r="110" fill="none" stroke="${fg}" stroke-opacity="0.22" stroke-width="1.5"/>
+          <path d="M400 412c-16-14-36-28-36-46 0-12 10-22 22-22 7 0 11 4 14 9 3-5 7-9 14-9 12 0 22 10 22 22 0 18-20 32-36 46z" fill="${fg}" fill-opacity="0.38"/>
+          <text x="400" y="555" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="${fg}">${safeLabel}</text>
+          <text x="400" y="598" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="4" fill="${fg}" fill-opacity="0.65">TAP ADD PHOTOS TO REPLACE</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    let memories = defaultMemoryCaptions.map((item, i) => ({
+      src: makePlaceholderSVG(i, item.title),
+      title: item.title,
+      date: item.date
+    }));
+
+    /* -------------------------------------------------------------------------
+       2. INTERACTIVE AURORA RIBBON CANVAS SHADER
+       ------------------------------------------------------------------------- */
+    const auroraCanvas = document.getElementById('aurora-canvas');
+    const aCtx = auroraCanvas.getContext('2d');
+    let scrollFactor = 0;
+
+    function resizeAurora() {
+      auroraCanvas.width = window.innerWidth;
+      auroraCanvas.height = window.innerHeight;
+    }
+    resizeAurora();
+    window.addEventListener('resize', resizeAurora);
+    window.addEventListener('scroll', () => {
+      scrollFactor = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
+    }, { passive: true });
+
+    const ribbons = [
+      { color: 'rgba(244, 198, 210, 0.34)', amp: 90, speed: 0.0005, y: 0.25, radius: 0.42 },
+      { color: 'rgba(218, 206, 240, 0.30)', amp: 110, speed: 0.0004, y: 0.55, radius: 0.45 },
+      { color: 'rgba(247, 222, 194, 0.28)', amp: 80, speed: 0.0006, y: 0.78, radius: 0.38 },
+      { color: 'rgba(202, 226, 246, 0.26)', amp: 95, speed: 0.00035, y: 0.38, radius: 0.40 }
+    ];
+
+    function drawAurora(time) {
+      const w = auroraCanvas.width;
+      const h = auroraCanvas.height;
+      aCtx.clearRect(0, 0, w, h);
+
+      // Base warm ivory pearl wash
+      aCtx.fillStyle = '#fcfaf7';
+      aCtx.fillRect(0, 0, w, h);
+
+      ribbons.forEach((r, idx) => {
+        const cx = w * (0.5 + 0.32 * Math.sin(time * r.speed + idx * 1.9 + scrollFactor * 2.2));
+        const cy = h * r.y + Math.cos(time * r.speed * 0.8 + idx) * r.amp - scrollFactor * 60;
+        const rad = Math.max(w, h) * r.radius;
+        const grad = aCtx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+        grad.addColorStop(0, r.color);
+        grad.addColorStop(1, 'rgba(252, 250, 247, 0)');
+        aCtx.fillStyle = grad;
+        aCtx.fillRect(0, 0, w, h);
+      });
+
+      requestAnimationFrame(drawAurora);
+    }
+
+    /* -------------------------------------------------------------------------
+       3. CINEMA CURTAIN & LIGHT LEAK OPENER
+       ------------------------------------------------------------------------- */
+    const curtainOverlay = document.getElementById('curtain-overlay');
+    const curtainContent = document.getElementById('curtain-content');
+    const beginBtn = document.getElementById('begin-btn');
+    const lightLeak = document.getElementById('light-leak');
+
+    beginBtn.addEventListener('click', () => {
+      curtainContent.style.opacity = '0';
+      curtainOverlay.classList.add('is-opening');
+      lightLeak.classList.remove('sweep');
+      void lightLeak.offsetWidth;
+      lightLeak.classList.add('sweep');
+
+      setTimeout(() => {
+        curtainOverlay.classList.add('is-open');
+        document.body.classList.remove('curtain-locked');
+      }, 1250);
+
+      // Start background music from 00:17 on the Begin button gesture
+      playAudioFromCue(true);
+    });
+
+    /* -------------------------------------------------------------------------
+       4. BACKGROUND AUDIO MINI-PLAYER (Starts vaaroon.mp3 from 00:17)
+       ------------------------------------------------------------------------- */
+    const AUDIO_START_TIME = 17; // seconds (00:17)
+    const bgAudio = document.getElementById('bgMusic');
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+    const eqBars = document.getElementById('eq-bars');
+    const audioStatus = document.getElementById('audio-status');
+    const mp3Upload = document.getElementById('mp3-upload-input');
+
+    let hasStartedFromCue = false;
+    let loadedObjectUrl = null;
+
+    function setPlayingUI(isPlaying) {
+      iconPlay.classList.toggle('hidden', isPlaying);
+      iconPause.classList.toggle('hidden', !isPlaying);
+      eqBars.classList.toggle('eq-playing', isPlaying);
+      audioStatus.textContent = isPlaying ? 'Playing' : 'Paused';
+    }
+
+    function seekToCue() {
+      const dur = bgAudio.duration;
+      const target = Number.isFinite(dur)
+        ? Math.min(AUDIO_START_TIME, Math.max(0, dur - 0.5))
+        : AUDIO_START_TIME;
+      if (Math.abs(bgAudio.currentTime - target) > 0.5) {
+        try {
+          bgAudio.currentTime = target;
+        } catch (_) {
+          // Browser may wait until metadata is ready before allowing seek
+        }
+      }
+    }
+
+    function playAudioFromCue(forceSeek = false) {
+      if (forceSeek || !hasStartedFromCue) {
+        hasStartedFromCue = true;
+        if (bgAudio.readyState >= 1) {
+          seekToCue();
+        } else {
+          bgAudio.addEventListener('loadedmetadata', seekToCue, { once: true });
+        }
+      }
+
+      const p = bgAudio.play();
+      if (p !== undefined) {
+        p.then(() => {
+          setPlayingUI(true);
+        }).catch(() => {
+          audioStatus.textContent = 'Tap Load MP3';
+          setPlayingUI(false);
+        });
+      }
+    }
+
+    bgAudio.addEventListener('play', () => setPlayingUI(true));
+    bgAudio.addEventListener('pause', () => setPlayingUI(false));
+
+    playPauseBtn.addEventListener('click', () => {
+      if (bgAudio.paused) {
+        playAudioFromCue(false);
+      } else {
+        bgAudio.pause();
+      }
+    });
+
+    mp3Upload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (loadedObjectUrl) URL.revokeObjectURL(loadedObjectUrl);
+      loadedObjectUrl = URL.createObjectURL(file);
+      bgAudio.src = loadedObjectUrl;
+      hasStartedFromCue = false;
+      bgAudio.load();
+      playAudioFromCue(true);
+    });
+
+    /* -------------------------------------------------------------------------
+       5. STACKED POLAROID DECK + MASONRY GALLERY + LIVE PHOTO UPLOAD
+       ------------------------------------------------------------------------- */
+    const polaroidStage = document.getElementById('polaroid-stage');
+    const polaroidIndexEl = document.getElementById('polaroid-index');
+    const nextPolaroidBtn = document.getElementById('next-polaroid-btn');
+    const masonryGrid = document.getElementById('masonry-grid');
+    const countBadge = document.getElementById('photo-count-badge');
+
+    let polaroidOffset = 0;
+
+    function renderPolaroids() {
+      polaroidStage.innerHTML = '';
+      const total = memories.length;
+      const visibleCount = Math.min(4, total);
+
+      for (let i = visibleCount - 1; i >= 0; i--) {
+        const memIdx = (polaroidOffset + i) % total;
+        const m = memories[memIdx];
+        const card = document.createElement('div');
+        card.className = 'polaroid-card';
+        const rot = i === 0 ? -1.5 : (i % 2 === 0 ? -4 - i : 3.5 + i);
+        const shiftX = i * 6;
+        const shiftY = i * 7;
+        const scale = 1 - i * 0.045;
+
+        card.style.transform = `translate(${shiftX}px, ${shiftY}px) rotate(${rot}deg) scale(${scale})`;
+        card.style.zIndex = String(visibleCount - i);
+        card.innerHTML = `
+          <div class="w-full flex-1 overflow-hidden rounded-lg bg-[#f6eff1]">
+            <img src="${m.src}" alt="${m.title}" class="w-full h-full object-cover pointer-events-none" />
+          </div>
+          <div class="pt-3.5 text-center">
+            <p class="font-serif italic text-xl text-charcoal truncate">${m.title}</p>
+            <p class="text-[10px] uppercase tracking-[0.22em] text-rosegold mt-0.5">${m.date}</p>
+          </div>
+        `;
+        if (i === 0) {
+          card.addEventListener('click', flipNextPolaroid);
+        }
+        polaroidStage.appendChild(card);
+      }
+      polaroidIndexEl.textContent = `${String((polaroidOffset % total) + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    }
+
+    function flipNextPolaroid() {
+      const cards = polaroidStage.querySelectorAll('.polaroid-card');
+      const topCard = cards[cards.length - 1];
+      if (!topCard) return;
+      topCard.classList.add('flipping-out');
+      setTimeout(() => {
+        polaroidOffset = (polaroidOffset + 1) % memories.length;
+        renderPolaroids();
+      }, 360);
+    }
+
+    nextPolaroidBtn.addEventListener('click', flipNextPolaroid);
+
+    function renderMasonry() {
+      masonryGrid.innerHTML = '';
+      memories.forEach((m, idx) => {
+        const fig = document.createElement('figure');
+        fig.className = 'masonry-item glass-panel tilt-card p-3 cursor-pointer group';
+        fig.innerHTML = `
+          <div class="overflow-hidden rounded-2xl bg-[#f7f0f2]">
+            <img src="${m.src}" alt="${m.title}" loading="lazy" class="w-full h-auto block object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+          </div>
+          <figcaption class="pt-3 pb-1 px-2 flex items-center justify-between gap-2">
+            <span class="font-serif italic text-lg text-charcoal truncate">${m.title}</span>
+            <span class="text-[10px] uppercase tracking-[0.18em] text-[#8c7d85] shrink-0">${m.date}</span>
+          </figcaption>
+        `;
+        fig.addEventListener('click', () => openLightbox(idx));
+        masonryGrid.appendChild(fig);
+      });
+      attachTiltEffect();
+    }
+
+    // Handle 10–20 Photo Upload
+    document.querySelectorAll('.photo-upload-input').forEach(input => {
+      input.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files).slice(0, 20);
+        if (!files.length) return;
+        memories = files.map((file, i) => ({
+          src: URL.createObjectURL(file),
+          title: defaultMemoryCaptions[i]?.title || `Memory ${String(i + 1).padStart(2, '0')}`,
+          date: 'Personal Photo'
+        }));
+        polaroidOffset = 0;
+        countBadge.textContent = `${memories.length} Personal Photos Loaded`;
+        renderPolaroids();
+        renderMasonry();
+      });
+    });
+
+    /* -------------------------------------------------------------------------
+       6. LIGHTBOX VIEWER
+       ------------------------------------------------------------------------- */
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbCaption = document.getElementById('lb-caption');
+    let lbIndex = 0;
+
+    function openLightbox(idx) {
+      lbIndex = idx;
+      updateLightbox();
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+
+    function updateLightbox() {
+      const m = memories[lbIndex];
+      lbImg.src = m.src;
+      lbImg.alt = m.title;
+      lbTitle.textContent = m.title;
+      lbCaption.textContent = m.date;
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    }
+
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev').addEventListener('click', () => {
+      lbIndex = (lbIndex - 1 + memories.length) % memories.length;
+      updateLightbox();
+    });
+    document.getElementById('lb-next').addEventListener('click', () => {
+      lbIndex = (lbIndex + 1) % memories.length;
+      updateLightbox();
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') { lbIndex = (lbIndex - 1 + memories.length) % memories.length; updateLightbox(); }
+      if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % memories.length; updateLightbox(); }
+    });
+
+    /* -------------------------------------------------------------------------
+       7. WAX-SEAL GLASS ENVELOPE
+       ------------------------------------------------------------------------- */
+    const envelopeWrap = document.getElementById('envelope-wrap');
+    document.getElementById('wax-seal-btn').addEventListener('click', () => {
+      envelopeWrap.classList.add('is-open');
+    });
+    document.getElementById('close-letter-btn').addEventListener('click', () => {
+      envelopeWrap.classList.remove('is-open');
+    });
+
+    /* -------------------------------------------------------------------------
+       8. INTERACTIVE CONSTELLATION REVEAL (Heart Shape)
+       ------------------------------------------------------------------------- */
+    const nodesGroup = document.getElementById('constellation-nodes');
+    const linesGroup = document.getElementById('constellation-lines');
+    const starProgress = document.getElementById('star-progress');
+    const starMessage = document.getElementById('constellation-message');
+    let connected = [];
+
+    function renderConstellation() {
+      nodesGroup.innerHTML = '';
+      linesGroup.innerHTML = '';
+      const clickableCount = 7;
+
+      const displayStars = [
+        { x: 300, y: 118 },
+        { x: 232, y: 76 },
+        { x: 180, y: 136 },
+        { x: 300, y: 248 },
+        { x: 420, y: 136 },
+        { x: 368, y: 76 },
+        { x: 300, y: 162 }
+      ];
+
+      displayStars.forEach((pt, idx) => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.classList.add('star-node');
+        g.innerHTML = `
+          <circle cx="${pt.x}" cy="${pt.y}" r="18" fill="transparent"/>
+          <circle class="star-core star-pulse" cx="${pt.x}" cy="${pt.y}" r="${connected.includes(idx) ? 8 : 6}" fill="${connected.includes(idx) ? '#ffe0e6' : '#ffffff'}"/>
+          <circle class="star-ring" cx="${pt.x}" cy="${pt.y}" r="13" fill="none" stroke="${connected.includes(idx) ? '#e8b8c0' : 'rgba(255,255,255,0.35)'}" stroke-width="1"/>
+        `;
+        g.addEventListener('click', () => {
+          if (connected.includes(idx)) return;
+          connected.push(idx);
+
+          const core = g.querySelector('.star-core');
+          const ring = g.querySelector('.star-ring');
+          if (core) {
+            core.setAttribute('r', '8');
+            core.setAttribute('fill', '#ffe0e6');
+          }
+          if (ring) {
+            ring.setAttribute('stroke', '#e8b8c0');
+          }
+
+          starProgress.textContent = `${connected.length} / ${clickableCount} stars connected`;
+          renderConstellationLines(displayStars);
+
+          if (connected.length === clickableCount) {
+            linesGroup.innerHTML = '';
+            const heartPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            heartPath.setAttribute('d', 'M300 248 L180 136 L232 76 L300 118 L368 76 L420 136 Z');
+            heartPath.setAttribute('stroke', '#f2c4ce');
+            heartPath.setAttribute('stroke-width', '2.5');
+            heartPath.setAttribute('fill', 'rgba(194,124,136,0.16)');
+            linesGroup.appendChild(heartPath);
+            starMessage.style.opacity = '1';
+            starMessage.style.transform = 'translateY(0)';
+            launchConfetti(65);
+          }
+        });
+        nodesGroup.appendChild(g);
+      });
+    }
+
+    function renderConstellationLines(displayStars) {
+      linesGroup.innerHTML = '';
+      for (let i = 1; i < connected.length; i++) {
+        const a = displayStars[connected[i - 1]];
+        const b = displayStars[connected[i]];
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', a.x); line.setAttribute('y1', a.y);
+        line.setAttribute('x2', b.x); line.setAttribute('y2', b.y);
+        linesGroup.appendChild(line);
+      }
+    }
+
+    document.getElementById('reset-stars-btn').addEventListener('click', () => {
+      connected = [];
+      starProgress.textContent = '0 / 7 stars connected';
+      starMessage.style.opacity = '0';
+      starMessage.style.transform = 'translateY(12px)';
+      renderConstellation();
+    });
+
+    /* -------------------------------------------------------------------------
+       9. PLAYFUL FOREVER PROMPT + OPAL & ROSE-GOLD CONFETTI
+       ------------------------------------------------------------------------- */
+    const noBtn = document.getElementById('no-btn');
+    const yesBtn = document.getElementById('yes-btn');
+    const yesResponse = document.getElementById('yes-response');
+
+    function dodgeNoButton() {
+      const rx = (Math.random() - 0.5) * 180;
+      const ry = (Math.random() - 0.5) * 70;
+      noBtn.style.transform = `translate(${rx}px, ${ry}px)`;
+    }
+    noBtn.addEventListener('mouseenter', dodgeNoButton);
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      dodgeNoButton();
+    });
+
+    yesBtn.addEventListener('click', () => {
+      yesResponse.style.opacity = '1';
+      noBtn.style.opacity = '0';
+      noBtn.style.pointerEvents = 'none';
+      launchConfetti(120);
+    });
+
+    // Confetti engine
+    const confCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confCanvas.getContext('2d');
+    let confettiPieces = [];
+
+    function resizeConfetti() {
+      confCanvas.width = window.innerWidth;
+      confCanvas.height = window.innerHeight;
+    }
+    resizeConfetti();
+    window.addEventListener('resize', resizeConfetti);
+
+    function launchConfetti(count = 80) {
+      const colors = ['#c27c88', '#cfa276', '#f7d9df', '#e0d4f0', '#d6e6f5', '#fff4ea'];
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: Math.random() * confCanvas.width,
+          y: -10 - Math.random() * 140,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: 2 + Math.random() * 3.4,
+          size: 5 + Math.random() * 6,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1
+        });
+      }
+      if (confettiPieces.length === count) animateConfetti();
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        if (p.y > confCanvas.height * 0.75) p.alpha -= 0.015;
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.alpha);
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        cCtx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p => p.alpha > 0 && p.y < confCanvas.height + 40);
+      if (confettiPieces.length > 0) requestAnimationFrame(animateConfetti);
+    }
+
+    /* -------------------------------------------------------------------------
+       10. 3D CARD TILT & INTERSECTION OBSERVER REVEALS
+       ------------------------------------------------------------------------- */
+    function attachTiltEffect() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-2px)`;
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.cinema-reveal').forEach(el => revealObserver.observe(el));
+
+    /* -------------------------------------------------------------------------
+       11. REPLAY EXPERIENCE BUTTON
+       ------------------------------------------------------------------------- */
+    document.getElementById('replay-btn').addEventListener('click', () => {
+      envelopeWrap.classList.remove('is-open');
+      connected = [];
+      starProgress.textContent = '0 / 7 stars connected';
+      starMessage.style.opacity = '0';
+      starMessage.style.transform = 'translateY(12px)';
+      renderConstellation();
+      yesResponse.style.opacity = '0';
+      noBtn.style.opacity = '1';
+      noBtn.style.pointerEvents = 'auto';
+      noBtn.style.transform = '';
+
+      // Reset audio so clicking "Begin for SWEETIE" starts fresh from 00:17
+      bgAudio.pause();
+      hasStartedFromCue = false;
+      seekToCue();
+      audioStatus.textContent = 'Ready · 00:17';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => {
+        curtainContent.style.opacity = '1';
+        curtainOverlay.classList.remove('is-open', 'is-opening');
+        document.body.classList.add('curtain-locked');
+      }, 650);
+    });
+
+    /* -------------------------------------------------------------------------
+       INIT ON WINDOW LOAD
+       ------------------------------------------------------------------------- */
+    window.addEventListener('load', () => {
+      requestAnimationFrame(drawAurora);
+      renderPolaroids();
+      renderMasonry();
+      renderConstellation();
+      attachTiltEffect();
+    });
+  </script>
+</body>
+</html>
